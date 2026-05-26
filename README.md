@@ -1,2 +1,181 @@
-# biodiversity-viewer-serverless
-Portable serverless Biodiversity Viewer: GBIF/checklist data package builder and static web viewer using GeoParquet, DuckDB-WASM and MapLibre.
+# Biodiversity Viewer Serverless
+
+Portable, self-hostable tooling for turning GBIF occurrence data and biodiversity checklists into cloud-optimized data packages and static web viewers.
+
+## Project Status
+
+This repository is the planned home for a new serverless and portable generation of the Biodiversity Viewer project.
+
+The current public Biodiversity Viewer implementation is the original **R Shiny-based v1**, available at:
+
+- <https://uncg.org.ua/biodiversity-viewer/>
+
+This new repository is intended to develop a separate product: a reusable data package builder and static reference viewer that can be adapted to different countries, regions, conservation checklists and interface languages.
+
+## What This Project Does
+
+Biodiversity Viewer Serverless aims to make open biodiversity data easier to publish, inspect and reuse without requiring a permanent geospatial backend, database administration or expensive hosting.
+
+The core idea is:
+
+1. Define a territory, checklist sources and data-quality rules in a reproducible configuration.
+2. Download and process relevant GBIF occurrence data.
+3. Match scientific names and checklist records in an auditable way.
+4. Export the result as a portable biodiversity data package.
+5. Publish the package as static files.
+6. Explore the package in a browser-based viewer.
+
+The project is designed for NGOs, researchers, public institutions, educators, biodiversity data maintainers and local conservation groups that need practical access to biodiversity data but may not have resources to operate a full geospatial server stack.
+
+## Planned Components
+
+### Data Package Builder
+
+A command-line tool for creating reproducible biodiversity data packages.
+
+Planned responsibilities:
+
+- retrieve GBIF occurrence records for a bounded scope;
+- ingest biodiversity and conservation checklist sources;
+- perform taxonomic matching and name normalisation;
+- separate problematic taxonomic matches for human review;
+- apply spatial filtering by area of interest;
+- add quality flags and provenance metadata;
+- create processing logs with sources, parameters, timestamps and warnings;
+- export cloud-optimized data files and metadata.
+
+### Biodiversity Data Package
+
+A portable file-based package for publishing processed biodiversity data.
+
+Planned package contents:
+
+- occurrence data in GeoParquet as the primary analytical format;
+- optional FlatGeobuf export for geospatial exchange workflows;
+- JSON metadata/catalog files;
+- source and provenance information;
+- schema version and processing parameters;
+- quality flags and package statistics;
+- configuration for territory, checklist sources and local labels.
+
+### Static Reference Viewer
+
+A browser-based viewer that can read published biodiversity data packages without a required backend.
+
+Planned viewer features:
+
+- load package metadata;
+- query GeoParquet/Parquet data with DuckDB-WASM;
+- display occurrences on a MapLibre GL JS map;
+- filter by taxon, checklist/source, status, date and quality flags;
+- show tabular results;
+- export filtered records to CSV;
+- support configurable interface labels and localisation.
+
+## Why Serverless
+
+The first Biodiversity Viewer proved that the workflow is useful: users can select an area of interest, inspect GBIF-based observations, connect records to conservation statuses, view maps and tables, and export results.
+
+The serverless approach focuses on making this kind of workflow easier to reproduce and deploy:
+
+- no mandatory application server;
+- no required PostgreSQL/PostGIS database;
+- static hosting is enough for many use cases;
+- data can be stored in open, cloud-optimized formats;
+- institutions and communities can host their own packages;
+- the same tooling can be adapted to different territories and languages.
+
+This does not aim to replace full database-backed biodiversity infrastructure where that is needed. It provides a lighter publication and access path for bounded datasets, regional viewers, educational use cases, local conservation work and reusable demonstrations.
+
+## Project History
+
+Biodiversity Viewer started as an open web-based biodiversity conservation decision-support tool developed with:
+
+- [The Habitat Foundation](https://thehabitatfoundation.org/)
+- [Ukrainian Nature Conservation Group](https://uncg.org.ua/)
+
+The original implementation was supported by:
+
+- [NLBIF: The Netherlands Biodiversity Information Facility](https://www.nlbif.nl/)
+- grant `nlbif2022.014`
+
+Public materials about the first version:
+
+- <https://www.nlbif.nl/gbif-viewer/>
+- <https://thehabitatfoundation.org/projects/gbif-viewer/>
+- <https://thehabitatfoundation.org/presenting-the-gbif-biodiversity-viewer/>
+- <https://thehabitatfoundation.org/empowering-biodiversity-research-with-the-biodiversity-viewer/>
+- <https://www.thehabitatfoundation.org/wp-content/docs/EBR_III_conference_poster_Biodiversity_Viewer_25-03-2024.pdf>
+- <https://www.researchgate.net/publication/379819760_Biodiversity_Viewer_-_an_open_tool_for_data-driven_policy_making_Ukrainian_GBIF_data_work>
+- <https://uncg.org.ua/biodiversity-viewer/>
+
+Legacy repositories preserved by UNCG:
+
+- <https://github.com/uncg-ukraine/biodiversity-viewer-shiny-v1>
+- <https://github.com/uncg-ukraine/biodiversity-viewer-data-pipeline-v1>
+
+These repositories preserve the R Shiny viewer and R-based GBIF occurrence data-preparation pipeline from the first generation of the project.
+
+## Design Principles
+
+- **Open data**: build on public biodiversity data sources such as GBIF and biodiversity checklists.
+- **Open formats**: use GeoParquet, FlatGeobuf, JSON and standard web technologies.
+- **Portability**: avoid hard-coding one country, checklist system or legal framework.
+- **Self-hostability**: make static hosting and local HTTP serving first-class deployment paths.
+- **Transparency**: keep provenance, processing parameters and quality flags visible.
+- **Human review**: do not silently accept problematic taxonomic matches.
+- **Localisation**: make interface text and local labels configurable.
+- **Accessibility**: treat documentation and viewer usability as part of the core project quality.
+- **Low operational cost**: support useful biodiversity data access without requiring a full server stack.
+
+## Planned Technology Stack
+
+Data tooling:
+
+- Python
+- GBIF APIs and checklist data sources
+- GeoParquet
+- FlatGeobuf
+- JSON metadata
+- DuckDB-compatible outputs
+
+Viewer:
+
+- TypeScript
+- DuckDB-WASM
+- MapLibre GL JS
+- static web deployment
+
+The exact implementation details may change as the prototype evolves.
+
+## Roadmap
+
+Initial development roadmap:
+
+1. Biodiversity Data Package specification and metadata schema.
+2. Python data package builder MVP.
+3. GeoParquet export and package validation.
+4. Optional FlatGeobuf export.
+5. Reproducible demo package.
+6. Static TypeScript reference viewer.
+7. Map, filters, table and CSV export.
+8. Localisation configuration mechanism.
+9. Deployment documentation and example workflows.
+
+## Repository Status
+
+This repository is expected to start as a planning and implementation workspace. Early commits may include specifications, prototypes, sample configurations and documentation before a stable release is available.
+
+Until the first usable release, APIs, data schemas and package layout should be treated as experimental.
+
+## License
+
+Recommended license for this repository: **GNU Affero General Public License v3.0**.
+
+The project is intended as open public-interest biodiversity data infrastructure. If the license is changed or refined, this README should be updated accordingly.
+
+## Acknowledgements
+
+This project builds on the work and experience of the first Biodiversity Viewer / GBIF Viewer implementation and the organisations and contributors involved in that effort.
+
+The first version was developed with The Habitat Foundation and Ukrainian Nature Conservation Group, with support from NLBIF.
