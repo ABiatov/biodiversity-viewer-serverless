@@ -4,13 +4,15 @@ Portable, self-hostable tooling for turning GBIF occurrence data and biodiversit
 
 ## Project Status
 
-This repository is the planned home for a new serverless and portable generation of the Biodiversity Viewer project.
+This repository is the early public home for a new serverless and portable generation of the Biodiversity Viewer project.
 
 The current public Biodiversity Viewer implementation is the original **R Shiny-based v1**, available at:
 
 - <https://uncg.org.ua/biodiversity-viewer/>
 
 This new repository is intended to develop a separate product: a reusable data package builder and static reference viewer that can be adapted to different countries, regions, conservation checklists and interface languages.
+
+The first demo target is **Kyiv Oblast, Ukraine**, using GBIF occurrence data and selected GBIF checklist datasets.
 
 ## What This Project Does
 
@@ -87,6 +89,23 @@ The serverless approach focuses on making this kind of workflow easier to reprod
 
 This does not aim to replace full database-backed biodiversity infrastructure where that is needed. It provides a lighter publication and access path for bounded datasets, regional viewers, educational use cases, local conservation work and reusable demonstrations.
 
+The project also deliberately avoids creating a new central platform dependency. Biodiversity data packages should be publishable on infrastructure chosen by the community using the package: object storage, a static hosting service, a local HTTP server or a small VPS.
+
+## Initial Demo Scope
+
+The first reproducible demo package is planned for **Kyiv Oblast, Ukraine**.
+
+Initial checklist/status sources:
+
+- <https://www.gbif.org/dataset/f9511884-0fe7-4804-9b48-831add38427c>
+- <https://www.gbif.org/dataset/791db02e-ea8b-4343-81a6-ff5651023e55>
+- <https://www.gbif.org/dataset/cece1953-23d1-4fe9-a153-8dfd8355c6f9>
+- <https://www.gbif.org/dataset/e4576d89-8dad-481b-8e53-8d449ffb94f9>
+- <https://www.gbif.org/dataset/bca0cf23-b459-4164-a552-9b90825ee255>
+- <https://www.gbif.org/dataset/ca01982f-a0b1-4599-a71e-f82ee43f848d>
+
+This demo scope is intentionally bounded. It is meant to prove the data package format, generator workflow, metadata/provenance model and static viewer pattern before expanding to other regions or checklist sets.
+
 ## Project History
 
 Biodiversity Viewer started as an open web-based biodiversity conservation decision-support tool developed with:
@@ -122,6 +141,7 @@ These repositories preserve the R Shiny viewer and R-based GBIF occurrence data-
 - **Open formats**: use GeoParquet, FlatGeobuf, JSON and standard web technologies.
 - **Portability**: avoid hard-coding one country, checklist system or legal framework.
 - **Self-hostability**: make static hosting and local HTTP serving first-class deployment paths.
+- **Commons protection**: use AGPL-3.0 to reduce the risk of commercial enclosure and cloud lock-in.
 - **Transparency**: keep provenance, processing parameters and quality flags visible.
 - **Human review**: do not silently accept problematic taxonomic matches.
 - **Localisation**: make interface text and local labels configurable.
@@ -164,15 +184,17 @@ Initial development roadmap:
 
 ## Repository Status
 
-This repository is expected to start as a planning and implementation workspace. Early commits may include specifications, prototypes, sample configurations and documentation before a stable release is available.
+This repository is an early-stage planning and implementation workspace. Early commits may include specifications, prototypes, sample configurations and documentation before a stable release is available.
 
 Until the first usable release, APIs, data schemas and package layout should be treated as experimental.
 
 ## License
 
-Recommended license for this repository: **GNU Affero General Public License v3.0**.
+This project is licensed under the **GNU Affero General Public License v3.0 (AGPL-3.0)**.
 
-The project is intended as open public-interest biodiversity data infrastructure. If the license is changed or refined, this README should be updated accordingly.
+AGPL-3.0 was chosen to protect the project from commercial enclosure and cloud lock-in. If the tool is improved and offered as a hosted or network service, those improvements should remain available under the same free software terms.
+
+The goal is to keep Biodiversity Viewer Serverless a free digital commons for the ecological community: useful for NGOs, researchers, educators, public institutions, local initiatives and biodiversity data maintainers without forcing them into a closed platform or a single cloud provider.
 
 ## Acknowledgements
 
