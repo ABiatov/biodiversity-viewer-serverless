@@ -220,3 +220,9 @@ The goal is to keep Biodiversity Viewer Serverless a free digital commons for th
 This project builds on the work and experience of the first Biodiversity Viewer / GBIF Viewer implementation and the organisations and contributors involved in that effort.
 
 The first version was developed with The Habitat Foundation and Ukrainian Nature Conservation Group, with support from NLBIF.
+
+---
+
+##AI Assistance Disclosure
+
+This README was authored and reviewed by the project maintainer. Codex / OpenAI coding assistant was used as an editorial assistant for selected parts of the text, including English translation, wording suggestions and clarity improvements. The project maintainer remains responsible for the content, structure and claims made in this document.
