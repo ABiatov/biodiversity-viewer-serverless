@@ -223,6 +223,6 @@ The first version was developed with The Habitat Foundation and Ukrainian Nature
 
 ---
 
-##AI Assistance Disclosure
+## AI Assistance Disclosure
 
 This README was authored and reviewed by the project maintainer. Codex / OpenAI coding assistant was used as an editorial assistant for selected parts of the text, including English translation, wording suggestions and clarity improvements. The project maintainer remains responsible for the content, structure and claims made in this document.
