@@ -29,6 +29,14 @@ The core idea is:
 
 The project is designed for NGOs, researchers, public institutions, educators, biodiversity data maintainers and local conservation groups that need practical access to biodiversity data but may not have resources to operate a full geospatial server stack.
 
+## Gap Addressed
+
+Existing biodiversity portals and services, including GBIF.org, national Living Atlas portals, EUNIS, NatureServe Explorer, Map of Life and similar systems, provide valuable access to occurrence records, species profiles, maps and conservation information. Their common interaction model is still species-centric or portal-centric: a user searches for a taxon, inspects records, downloads data or uses an API.
+
+Biodiversity Viewer Serverless focuses on a different conservation-planning need: producing territorial outputs for an entire protected or policy-relevant species list, such as Appendix II of the Bern Convention, a national Red Data Book list, a Habitats Directive annex or another checklist-defined conservation category.
+
+Today this often requires custom R or Python work: resolving names against GBIF ChecklistBank/backbone taxonomy, downloading occurrence records for many taxa, filtering them spatially, joining them back to legal or conservation-status lists, and preparing maps, tables and exports. This project packages that workflow around protected species lists so the result can be reused, audited and self-hosted.
+
 ## Planned Components
 
 ### Data Package Builder
@@ -74,9 +82,18 @@ Planned viewer features:
 - export filtered records to CSV;
 - support configurable interface labels and localisation.
 
+The viewer should also explore interactive geospatial analytics in the browser: working with large GeoParquet/FlatGeobuf files, filtering and selecting from many objects, retrieving large relevant result sets, and building aggregated indicators, analytical tables and exports without server-side processing.
+
 ## Why Serverless
 
 The first Biodiversity Viewer proved that the workflow is useful: users can select an area of interest, inspect GBIF-based observations, connect records to conservation statuses, view maps and tables, and export results.
+
+Recent usage statistics for the Ukraine-only R Shiny-based v1 show practical demand for this kind of specialist tool:
+
+- January 1-December 31, 2025: **3,240 sessions** and **768 active users**;
+- January 1-May 30, 2026: **1,804 sessions** and **525 active users**.
+
+These figures do not by themselves prove global adoption, but they support the assumption that a portable and localisable version can be useful beyond the original Ukrainian context.
 
 The serverless approach focuses on making this kind of workflow easier to reproduce and deploy:
 
@@ -97,12 +114,12 @@ The first reproducible demo package is planned for **Kyiv Oblast, Ukraine**.
 
 Initial checklist/status sources:
 
-- <https://www.gbif.org/dataset/f9511884-0fe7-4804-9b48-831add38427c>
 - <https://www.gbif.org/dataset/791db02e-ea8b-4343-81a6-ff5651023e55>
+- <https://www.gbif.org/dataset/ca01982f-a0b1-4599-a71e-f82ee43f848d>
 - <https://www.gbif.org/dataset/cece1953-23d1-4fe9-a153-8dfd8355c6f9>
 - <https://www.gbif.org/dataset/e4576d89-8dad-481b-8e53-8d449ffb94f9>
 - <https://www.gbif.org/dataset/bca0cf23-b459-4164-a552-9b90825ee255>
-- <https://www.gbif.org/dataset/ca01982f-a0b1-4599-a71e-f82ee43f848d>
+- <https://www.gbif.org/dataset/3edaa397-c3b2-427e-949f-47774a13056e>
 
 This demo scope is intentionally bounded. It is meant to prove the data package format, generator workflow, metadata/provenance model and static viewer pattern before expanding to other regions or checklist sets.
 
@@ -179,8 +196,10 @@ Initial development roadmap:
 5. Reproducible demo package.
 6. Static TypeScript reference viewer.
 7. Map, filters, table and CSV export.
-8. Localisation configuration mechanism.
-9. Deployment documentation and example workflows.
+8. Browser-side analytical tables and summary indicators where feasible.
+9. Localisation configuration mechanism.
+10. Deployment documentation and example workflows.
+11. Webinar/tutorial examples for early adopters.
 
 ## Repository Status
 
